@@ -1,7 +1,7 @@
 //*******************************	
 // CID: 1019 
 // SID: 5579	
-// Last Updated: 8/4/2026	
+// Last Updated: 12/7/2026	
 //*******************************	
 
 
@@ -78,8 +78,8 @@ ifQ(41)
 .answered(2)
 .disappear(Q(742)) // medium header
 .disappear(Q(1502), Q(1512), Q(852)) // red remarks
-.disappear(Q(141), Q(2062), Q(2072))
-.clearAnswer(Q(141), Q(2062), Q(2072));
+.disappear(Q(141), Q(2062), Q(2502), Q(2072))
+.clearAnswer(Q(141), Q(2062), Q(2502), Q(2072));
 
 //*******************************
 // SET THE STAGE - End
@@ -96,14 +96,20 @@ ifQ(41)
 ifQ(41)
 .answered(2)
 .disappear(Q(2082)) // medium header
-.disappear(Q(351), Q(2102), Q(2112), Q(171), Q(832))
-.clearAnswer(Q(351), Q(2102), Q(2112), Q(171), Q(832));
+.disappear(Q(351), Q(2492), Q(2102), Q(2112), Q(171), Q(832))
+.clearAnswer(Q(351), Q(2492), Q(2102), Q(2112), Q(171), Q(832));
 
 // If QID 351 is answered Option [0 OR 1], then disappear and clear answer to QID 872.
 ifQ(351)
 .answered(0,1)
 .disappear(Q(872))
 .clearAnswer(Q(872));
+
+// If QID 2492 is answered Option [0 OR 1], then disappear and clear answer to QID 2512.
+ifQ(2492)
+.answered(0,1)
+.disappear(Q(2512))
+.clearAnswer(Q(2512));
 
 // If QID 141 is answered Option [0 OR 2], then disappear and clear answer to QID 151.
 ifQ(141)
