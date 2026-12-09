@@ -1,7 +1,7 @@
 //*******************************	
 // CID: 904
 // SID: 5509	
-// Last Updated: 2/26/2026	
+// Last Updated: 12/9/2026	
 //*******************************	
 
 
@@ -96,14 +96,20 @@ ifQ(41)
 ifQ(41)
 .answered(2)
 .disappear(Q(2082)) // medium header
-.disappear(Q(351), Q(2102), Q(2112), Q(171), Q(832))
-.clearAnswer(Q(351), Q(2102), Q(2112), Q(171), Q(832));
+.disappear(Q(351), Q(2332), Q(2102), Q(2352), Q(2112), Q(171), Q(832))
+.clearAnswer(Q(351), Q(2332), Q(2102), Q(2352), Q(2112), Q(171), Q(832));
 
 // If QID 351 is answered Option [0 OR 1], then disappear and clear answer to QID 872.
 ifQ(351)
 .answered(0,1)
 .disappear(Q(872))
 .clearAnswer(Q(872));
+
+// If QID 2332 is answered Option [0 OR 1], then disappear and clear answer to QID 2362.
+ifQ(2332)
+.answered(0,1)
+.disappear(Q(2362))
+.clearAnswer(Q(2362));
 
 // If QID 141 is answered Option [0 OR 2], then disappear and clear answer to QID 151.
 ifQ(141)
